@@ -1,0 +1,27 @@
+{
+  "name": "careerpilot-ai",
+  "version": "1.0.0",
+  "description": "CareerPilot AI: Intelligent Resume Builder and Interview Preparation System",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js"
+  },
+  "dependencies": {
+    "body-parser": "^1.20.4",
+    "claude": "^0.1.1",
+    "cors": "^2.8.6",
+    "ejs": "^3.1.10",
+    "express": "^4.22.1",
+    "multer": "^1.4.5-lts.1",
+    "pdf-parse": "^2.4.5",
+    "pdfkit": "^0.14.0",
+    "puppeteer": "^21.11.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

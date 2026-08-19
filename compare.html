@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Resumes - CareerPilot AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .compare-hero {
+            padding: 96px 20px 44px;
+            text-align: center;
+            background: var(--bg-hero);
+        }
+        .compare-hero h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+        .compare-hero p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 520px;
+            margin: 0 auto;
+        }
+        .compare-section {
+            max-width: 1100px;
+            margin: 0 auto 50px;
+            padding: 0 20px;
+        }
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+        @media (max-width: 768px) { .compare-grid { grid-template-columns: 1fr; } }
+        .compare-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-subtle);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .compare-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+        }
+        body.theme-dark .compare-card:hover {
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+        }
+        .compare-card .card-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-main);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+        .compare-card .card-label i {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .compare-card textarea {
+            width: 100%;
+            min-height: 280px;
+            padding: 16px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+            resize: vertical;
+            background: var(--bg-body);
+            color: var(--text-main);
+            font-family: inherit;
+        }
+        .compare-card textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-soft);
+        }
+        .compare-card textarea::placeholder {
+            color: var(--text-muted);
+            opacity: 0.85;
+        }
+        .pdf-upload-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .pdf-upload-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            font-size: 0.95rem;
+            border-radius: 10px;
+            border: 1px solid var(--primary);
+            background: var(--primary-soft);
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s, color 0.2s;
+        }
+        .pdf-upload-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .pdf-upload-btn input[type="file"] {
+            display: none;
+        }
+        .pdf-upload-status {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .pdf-upload-status.ok { color: #28a745; }
+        .pdf-upload-status.err { color: #dc3545; }
+        .compare-actions {
+            text-align: center;
+            margin: 32px 0;
+        }
+        .compare-btn {
+            padding: 16px 48px;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 24px rgba(0, 102, 204, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .compare-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0, 102, 204, 0.45);
+        }
+        .compare-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .result-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-subtle);
+            margin-top: 24px;
+            display: none;
+            border-left: 4px solid var(--primary);
+        }
+        .result-card.visible { display: block; }
+        .result-card h3 {
+            color: var(--text-main);
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .result-card h3 i { color: var(--primary); }
+        .result-card .winner {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+        .result-card .reason {
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+        .result-card .analyzing {
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .result-card .error-msg { color: #dc3545; }
+        .footer-compare { margin-top: 48px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/"><i class="fas fa-file-alt"></i> CareerPilot AI</a>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/templates" class="nav-link">Templates</a>
+                <a href="/create" class="nav-link">Create Resume</a>
+                <a href="/compare" class="nav-link active">Compare</a>
+                <a href="/signin" class="nav-link">Sign In</a>
+                <a href="/signup" class="nav-btn">Sign Up</a>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span class="theme-icon theme-icon-light"><i class="fas fa-sun"></i></span>
+                    <span class="theme-icon theme-icon-dark"><i class="fas fa-moon"></i></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="compare-hero">
+        <h1><i class="fas fa-balance-scale"></i> Compare Resumes</h1>
+        <p>Add two resumes below and click Compare to see which one is better for the company.</p>
+    </section>
+
+    <section class="compare-section">
+        <div class="compare-grid">
+            <div class="compare-card">
+                <div class="card-label">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Add Resume 1</span>
+                </div>
+                <div class="pdf-upload-row">
+                    <label class="pdf-upload-btn">
+                        <i class="fas fa-upload"></i> Upload PDF
+                        <input type="file" id="pdf1" accept=".pdf,application/pdf">
+                    </label>
+                    <span class="pdf-upload-status" id="status1"></span>
+                </div>
+                <textarea id="resume1" placeholder="Paste text here, or upload a PDF above... (Experience, Education, Skills, Summary, etc.)"></textarea>
+            </div>
+            <div class="compare-card">
+                <div class="card-label">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Add Resume 2</span>
+                </div>
+                <div class="pdf-upload-row">
+                    <label class="pdf-upload-btn">
+                        <i class="fas fa-upload"></i> Upload PDF
+                        <input type="file" id="pdf2" accept=".pdf,application/pdf">
+                    </label>
+                    <span class="pdf-upload-status" id="status2"></span>
+                </div>
+                <textarea id="resume2" placeholder="Paste text here, or upload a PDF above..."></textarea>
+            </div>
+        </div>
+
+        <div class="compare-actions">
+            <button type="button" class="compare-btn" id="compareBtn">
+                <i class="fas fa-balance-scale-right"></i> Compare
+            </button>
+        </div>
+
+        <div class="result-card" id="resultCard">
+            <h3><i class="fas fa-chart-line"></i> Analysis Result</h3>
+            <div id="resultContent"></div>
+        </div>
+    </section>
+
+    <footer class="footer footer-compare">
+        <div class="container footer-content">
+            <p>&copy; <span id="year"></span> CareerPilot AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        function handlePdfUpload(inputId, textareaId, statusId) {
+            var input = document.getElementById(inputId);
+            var textarea = document.getElementById(textareaId);
+            var status = document.getElementById(statusId);
+            if (!input || !textarea || !status) return;
+            input.addEventListener('change', async function () {
+                var file = this.files[0];
+                if (!file) return;
+                status.textContent = 'Reading PDF...';
+                status.className = 'pdf-upload-status';
+                var fd = new FormData();
+                fd.append('pdf', file);
+                try {
+                    var res = await fetch('/api/extract-pdf-text', { method: 'POST', body: fd });
+                    var data = await res.json();
+                    if (data.success && data.text) {
+                        textarea.value = data.text;
+                        status.textContent = 'PDF loaded.';
+                        status.className = 'pdf-upload-status ok';
+                    } else {
+                        status.textContent = data.error || 'Could not read PDF.';
+                        status.className = 'pdf-upload-status err';
+                    }
+                } catch (err) {
+                    status.textContent = 'Upload failed. Try again.';
+                    status.className = 'pdf-upload-status err';
+                }
+                input.value = '';
+            });
+        }
+        handlePdfUpload('pdf1', 'resume1', 'status1');
+        handlePdfUpload('pdf2', 'resume2', 'status2');
+
+        document.getElementById('compareBtn').addEventListener('click', async function () {
+            var resume1 = document.getElementById('resume1').value.trim();
+            var resume2 = document.getElementById('resume2').value.trim();
+            var resultCard = document.getElementById('resultCard');
+            var resultContent = document.getElementById('resultContent');
+
+            if (!resume1 || !resume2) {
+                resultCard.classList.add('visible');
+                resultContent.innerHTML = '<p class="reason">Please add text in both <strong>Add Resume 1</strong> and <strong>Add Resume 2</strong> to compare.</p>';
+                return;
+            }
+
+            this.disabled = true;
+            resultCard.classList.add('visible');
+            resultContent.innerHTML = '<p class="analyzing"><i class="fas fa-spinner fa-spin"></i> Analyzing resumes...</p>';
+
+            try {
+                var res = await fetch('/api/compare-resumes', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ resume1: resume1, resume2: resume2 })
+                });
+                var data = await res.json();
+
+                if (data.winner) {
+                    resultContent.innerHTML =
+                        '<p class="winner">' + (data.winner === 1 ? 'Resume 1' : 'Resume 2') + ' is better for the company.</p>' +
+                        '<p class="reason">' + (data.reason || data.message || 'Based on structure, keywords, and clarity.') + '</p>';
+                } else {   
+                    resultContent.innerHTML = '<p class="reason">' + (data.message || 'Could not compare. Please try again.') + '</p>';
+                }
+            } catch (err) {
+                resultContent.innerHTML = '<p class="reason error-msg">Network error. Make sure the server is running and try again.</p>';
+            }
+            this.disabled = false;
+        });
+    </script>
+</body>
+</html>

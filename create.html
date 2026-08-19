@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Resume & Portfolio - CareerPilot AI</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/create.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <script src="/js/auth.js"></script>
+    <script>
+        // Protect this route - MUST be logged in
+        requireAuth();
+    </script>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="/"><i class="fas fa-file-alt"></i> CareerPilot<span>AI</span></a>
+        </div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/templates">Templates</a>
+            <a href="/create">Create Resume</a>
+            <a href="/compare">Compare Resume</a>
+            <!-- Auth buttons injected by auth.js -->
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <div class="page-header">
+            <h1>Create Your Professional Resume & Portfolio</h1>
+            <p>Build stunning resumes and portfolios with AI assistance</p>
+
+            <!-- Mode Toggle -->
+            <div class="mode-toggle-container">
+                <div class="mode-toggle">
+                    <button class="toggle-btn active" data-mode="resume" id="btn-resume">
+                        <i class="fas fa-file-alt"></i> Resume
+                    </button>
+                    <button class="toggle-btn" data-mode="portfolio" id="btn-portfolio">
+                        <i class="fas fa-globe"></i> Portfolio
+                    </button>
+                    <div class="toggle-slider"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Single Form Card -->
+        <div class="form-container">
+            <form id="resumeForm" enctype="multipart/form-data">
+                <div class="single-form-card">
+                    <!-- Personal Information Section (Common) -->
+                    <div class="form-section section-common">
+                        <div class="section-header">
+                            <h2><i class="fas fa-user"></i> Personal Information</h2>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" name="fullName" placeholder="e.g. John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="jobTitle">Job Title / Professional Title</label>
+                                <input type="text" id="jobTitle" name="jobTitle" placeholder="e.g. Software Developer">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" placeholder="e.g. john@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" placeholder="e.g. +91 98765 43210">
+                            </div>
+                            <div class="form-group">
+                                <label for="location">Location</label>
+                                <input type="text" id="location" name="location" placeholder="City, Country">
+                            </div>
+                            <div class="form-group">
+                                <label for="website">Website / LinkedIn (Optional)</label>
+                                <input type="url" id="website" name="website"
+                                    placeholder="https://linkedin.com/in/yourprofile">
+                            </div>
+                            <div class="form-group photo-upload">
+                                <label for="profilePhoto">Profile Photo (Optional)</label>
+                                <div class="photo-upload-area">
+                                    <input type="file" id="profilePhoto" name="profilePhoto" accept="image/*"
+                                        style="display: none;">
+                                    <div class="photo-placeholder">
+                                        <i class="fas fa-camera"></i>
+                                        <p>Click to upload photo</p>
+                                        <span>Any image format</span>
+                                    </div>
+                                    <div class="photo-preview" style="display: none;">
+                                        <img src="" alt="Profile Preview">
+                                        <button type="button" class="remove-photo">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- About / Professional Summary Section (Common) -->
+                    <div class="form-section section-common">
+                        <div class="section-header">
+                            <h2><i class="fas fa-user-tie"></i> About / Professional Summary</h2>
+                        </div>
+                        <div class="form-group">
+                            <label for="summary">Professional Summary</label>
+                            <textarea id="summary" name="summary" rows="5"
+                                placeholder="Write 2-3 sentences about your professional background, key skills, and career goals..."></textarea>
+                            <div class="ai-helper">
+                                <button type="button" class="ai-btn" data-action="generate-summary"
+                                    data-field="summary">
+                                    <i class="fas fa-magic"></i> Generate with AI
+                                </button>
+                                <button type="button" class="ai-btn" data-action="spell-check" data-field="summary">
+                                    <i class="fas fa-check-circle"></i> Check Spelling
+                                </button>
+                            </div>
+                            <div class="char-count">
+                                <span id="summaryCount">0</span>/300 characters
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skills Section (Resume) -->
+                    <div class="form-section section-resume">
+                        <div class="section-header">
+                            <h2><i class="fas fa-tools"></i> Skills</h2>
+                        </div>
+                        <div class="skills-section">
+                            <div class="skill-category">
+                                <h3>Technical Skills</h3>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="techSkill1">Skill 1</label>
+                                        <input type="text" id="techSkill1" name="techSkill1"
+                                            placeholder="e.g. JavaScript">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="techSkill2">Skill 2</label>
+                                        <input type="text" id="techSkill2" name="techSkill2" placeholder="e.g. React">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="techSkill3">Skill 3</label>
+                                        <input type="text" id="techSkill3" name="techSkill3" placeholder="e.g. Node.js">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="techSkill4">Skill 4</label>
+                                        <input type="text" id="techSkill4" name="techSkill4" placeholder="e.g. Python">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="techSkill5">Skill 5</label>
+                                        <input type="text" id="techSkill5" name="techSkill5" placeholder="e.g. SQL">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="skill-category">
+                                <h3>Soft Skills</h3>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="softSkill1">Skill 1</label>
+                                        <input type="text" id="softSkill1" name="softSkill1"
+                                            placeholder="e.g. Communication">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="softSkill2">Skill 2</label>
+                                        <input type="text" id="softSkill2" name="softSkill2"
+                                            placeholder="e.g. Teamwork">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="softSkill3">Skill 3</label>
+                                        <input type="text" id="softSkill3" name="softSkill3"
+                                            placeholder="e.g. Problem Solving">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="softSkill4">Skill 4</label>
+                                        <input type="text" id="softSkill4" name="softSkill4"
+                                            placeholder="e.g. Leadership">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="softSkill5">Skill 5</label>
+                                        <input type="text" id="softSkill5" name="softSkill5"
+                                            placeholder="e.g. Time Management">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience / Internship Section (Resume) -->
+                    <div class="form-section section-resume">
+                        <div class="section-header">
+                            <h2><i class="fas fa-briefcase"></i> Experience / Internship</h2>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="expTitle1">Job Title</label>
+                                <input type="text" id="expTitle1" name="expTitle1" placeholder="e.g. Software Engineer">
+                            </div>
+                            <div class="form-group">
+                                <label for="expCompany1">Company</label>
+                                <input type="text" id="expCompany1" name="expCompany1" placeholder="e.g. Google">
+                            </div>
+                            <div class="form-group">
+                                <label for="expStartDate1">Start Date</label>
+                                <input type="month" id="expStartDate1" name="expStartDate1">
+                            </div>
+                            <div class="form-group">
+                                <label for="expEndDate1">End Date</label>
+                                <input type="month" id="expEndDate1" name="expEndDate1">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="expCurrent1" name="expCurrent1">
+                                    Currently working here
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="expDescription1">Description</label>
+                            <textarea id="expDescription1" name="expDescription1" rows="4"
+                                placeholder="Describe your responsibilities and achievements..."></textarea>
+                            <div class="ai-helper">
+                                <button type="button" class="ai-btn" data-action="generate-description"
+                                    data-field="expDescription1">
+                                    <i class="fas fa-magic"></i> Generate with AI
+                                </button>
+                                <button type="button" class="ai-btn" data-action="spell-check"
+                                    data-field="expDescription1">
+                                    <i class="fas fa-spell-check"></i> Spell check
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projects / Work Section (Portfolio) -->
+                    <div class="form-section section-portfolio">
+                        <div class="section-header">
+                            <h2><i class="fas fa-project-diagram"></i> Projects / Work</h2>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="projTitle1">Project Title</label>
+                                <input type="text" id="projTitle1" name="projTitle1"
+                                    placeholder="e.g. E-commerce Website">
+                            </div>
+                            <div class="form-group">
+                                <label for="projTech1">Technologies Used</label>
+                                <input type="text" id="projTech1" name="projTech1"
+                                    placeholder="e.g. React, Node.js, MongoDB">
+                            </div>
+                            <div class="form-group">
+                                <label for="projLink1">Project Link (Optional)</label>
+                                <input type="url" id="projLink1" name="projLink1" placeholder="https://github.com/...">
+                            </div>
+                            <div class="form-group photo-upload">
+                                <label for="projImage1">Project Image (Optional)</label>
+                                <div class="photo-upload-area">
+                                    <input type="file" id="projImage1" name="projImage1" accept="image/*" multiple
+                                        style="display: none;">
+                                    <div class="photo-placeholder">
+                                        <i class="fas fa-camera"></i>
+                                        <p>Click to upload image</p>
+                                        <span>Any image format</span>
+                                    </div>
+                                    <div class="photo-preview" style="display: none;">
+                                        <img src="" alt="Project Preview">
+                                        <button type="button" class="remove-photo">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="projDescription1">Description</label>
+                            <textarea id="projDescription1" name="projDescription1" rows="4"
+                                placeholder="Describe the project, your role, and technologies used..."></textarea>
+                            <div class="ai-helper">
+                                <button type="button" class="ai-btn" data-action="generate-description"
+                                    data-field="projDescription1">
+                                    <i class="fas fa-magic"></i> Generate with AI
+                                </button>
+                                <button type="button" class="ai-btn" data-action="spell-check"
+                                    data-field="projDescription1">
+                                    <i class="fas fa-spell-check"></i> Spell check
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Certificate Image (Portfolio Only) -->
+                        <div class="subsection"
+                            style="margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--border-subtle);">
+                            <h3><i class="fas fa-certificate"></i> Certificate Image (Optional)</h3>
+                            <div class="form-group photo-upload">
+                                <label for="certImage1">Upload Certificate Image</label>
+                                <div class="photo-upload-area">
+                                    <input type="file" id="certImage1" name="certImage1" accept="image/*" multiple
+                                        style="display: none;">
+                                    <div class="photo-placeholder">
+                                        <i class="fas fa-camera"></i>
+                                        <p>Click to upload certificate</p>
+                                        <span>Any image format</span>
+                                    </div>
+                                    <div class="photo-preview" style="display: none;">
+                                        <img src="" alt="Certificate Preview">
+                                        <button type="button" class="remove-photo">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education Section (Resume) -->
+                    <div class="form-section section-resume">
+                        <div class="section-header">
+                            <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="eduDegree1">Degree</label>
+                                <input type="text" id="eduDegree1" name="eduDegree1"
+                                    placeholder="e.g. Bachelor of Science in Computer Science">
+                            </div>
+                            <div class="form-group">
+                                <label for="eduInstitution1">Institution</label>
+                                <input type="text" id="eduInstitution1" name="eduInstitution1"
+                                    placeholder="e.g. University Name">
+                            </div>
+                            <div class="form-group">
+                                <label for="eduYear1">Year</label>
+                                <input type="text" id="eduYear1" name="eduYear1" placeholder="e.g. 2020 - 2024">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certifications & Additional Section -->
+                    <div class="form-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-certificate"></i> Certifications & Additional</h2>
+                        </div>
+
+                        <div class="subsection">
+                            <h3><i class="fas fa-award"></i> Certifications</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="certName1">Certificate Name</label>
+                                    <input type="text" id="certName1" name="certName1"
+                                        placeholder="e.g. AWS Certified Developer">
+                                </div>
+                                <div class="form-group">
+                                    <label for="certIssuer1">Issuing Organization</label>
+                                    <input type="text" id="certIssuer1" name="certIssuer1"
+                                        placeholder="e.g. Amazon Web Services">
+                                </div>
+                                <div class="form-group">
+                                    <label for="certDate1">Issue Date</label>
+                                    <input type="month" id="certDate1" name="certDate1">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="subsection" style="margin-top: 20px;">
+                            <h3><i class="fas fa-language"></i> Languages</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="langName1">Language</label>
+                                    <input type="text" id="langName1" name="langName1" placeholder="e.g. English">
+                                </div>
+                                <div class="form-group">
+                                    <label for="langProficiency1">Proficiency Level</label>
+                                    <select id="langProficiency1" name="langProficiency1">
+                                        <option value="">Select proficiency</option>
+                                        <option value="Native">Native</option>
+                                        <option value="Fluent">Fluent</option>
+                                        <option value="Advanced">Advanced</option>
+                                        <option value="Intermediate">Intermediate</option>
+                                        <option value="Basic">Basic</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="subsection" style="margin-top: 20px;">
+                            <h3><i class="fas fa-star"></i> Hobbies / Interests (Optional)</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="hobby1">Hobby 1</label>
+                                    <input type="text" id="hobby1" name="hobby1" placeholder="e.g. Reading">
+                                </div>
+                                <div class="form-group">
+                                    <label for="hobby2">Hobby 2</label>
+                                    <input type="text" id="hobby2" name="hobby2" placeholder="e.g. Traveling">
+                                </div>
+                                <div class="form-group">
+                                    <label for="hobby3">Hobby 3</label>
+                                    <input type="text" id="hobby3" name="hobby3" placeholder="e.g. Photography">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preview & Submit Buttons -->
+                    <div class="form-submit">
+                        <button type="button" class="submit-btn preview-btn" id="previewBtn">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                        <button type="submit" class="submit-btn" id="downloadResume">
+                            <i class="fas fa-download"></i> Download Resume
+                        </button>
+                        <button type="button" class="submit-btn" id="downloadPortfolio">
+                            <i class="fas fa-globe"></i> Download Portfolio
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Experience Modal -->
+    <div class="modal" id="experienceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Experience</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="expTitle">Job Title</label>
+                    <input type="text" id="expTitle">
+                </div>
+                <div class="form-group">
+                    <label for="expCompany">Company</label>
+                    <input type="text" id="expCompany">
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="expStartDate">Start Date</label>
+                        <input type="month" id="expStartDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="expEndDate">End Date</label>
+                        <input type="month" id="expEndDate">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="expCurrent"> Currently working here
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="expDescription">Description</label>
+                    <textarea id="expDescription" rows="4"
+                        placeholder="Describe your responsibilities and achievements..."></textarea>
+                    <div class="ai-helper">
+                        <button type="button" class="ai-btn" data-action="generate-description"
+                            data-field="expDescription">
+                            <i class="fas fa-magic"></i> Generate with AI
+                        </button>
+                        <button type="button" class="ai-btn" data-action="spell-check" data-field="expDescription">
+                            <i class="fas fa-spell-check"></i> Spell check
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelExperience">Cancel</button>
+                <button class="btn-primary" id="saveExperience">Save Experience</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Modal -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Project</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="projTitle">Project Title</label>
+                    <input type="text" id="projTitle">
+                </div>
+                <div class="form-group">
+                    <label for="projDescription">Description</label>
+                    <textarea id="projDescription" rows="4" placeholder="Describe the project..."></textarea>
+                    <div class="ai-helper">
+                        <button type="button" class="ai-btn" data-action="generate-description"
+                            data-field="projDescription">
+                            <i class="fas fa-magic"></i> Generate with AI
+                        </button>
+                        <button type="button" class="ai-btn" data-action="spell-check" data-field="projDescription">
+                            <i class="fas fa-spell-check"></i> Spell check
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="projTech">Technologies Used</label>
+                    <input type="text" id="projTech" placeholder="e.g. React, Node.js, MongoDB">
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="projLink">Project Link (Optional)</label>
+                        <input type="url" id="projLink" placeholder="https://github.com/...">
+                    </div>
+                    <div class="form-group photo-upload">
+                        <label for="projImage">Project Image (Optional)</label>
+                        <input type="file" id="projImage" accept="image/*" multiple>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelProject">Cancel</button>
+                <button class="btn-primary" id="saveProject">Save Project</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Template Selection Modal (Mode Switch) -->
+    <div class="modal" id="templateModal">
+        <div class="modal-content" style="max-width: 900px; width: 90%; max-height: 90vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h3 id="templateModalTitle">Select a Template</h3>
+                <button class="modal-close" id="closeTemplateModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="modalTemplatesGrid"
+                    style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px; padding: 10px 0;">
+                    <!-- Template cards dynamically injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/create.js"></script>
+</body>
+
+</html>

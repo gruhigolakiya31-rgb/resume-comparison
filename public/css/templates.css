@@ -1,0 +1,875 @@
+/* Templates Page Styles */
+.templates-section {
+    padding: 100px 0 60px;
+    background: var(--bg-body);
+    transition: background-color 0.3s ease;
+}
+
+.templates-section .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.templates-section .section-header h1 {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 15px;
+}
+
+.templates-section .section-header p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+}
+
+/* Color Selection */
+.color-selection {
+    text-align: center;
+    margin-bottom: 50px;
+    padding: 30px;
+    background: var(--bg-card);
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-soft);
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.color-selection h2 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 20px;
+}
+
+.color-palette {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.color-btn {
+    width: 45px;
+    height: 45px;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    box-shadow: var(--shadow-soft);
+}
+
+.color-btn.blue {
+    background: linear-gradient(135deg, #0066cc, #00aaff);
+}
+
+.color-btn.green {
+    background: linear-gradient(135deg, #28a745, #20c997);
+}
+
+.color-btn.purple {
+    background: linear-gradient(135deg, #6f42c1, #e83e8c);
+}
+
+.color-btn.red {
+    background: linear-gradient(135deg, #dc3545, #fd7e14);
+}
+
+.color-btn.teal {
+    background: linear-gradient(135deg, #17a2b8, #28a745);
+}
+
+.color-btn.orange {
+    background: linear-gradient(135deg, #fd7e14, #ffc107);
+}
+
+.color-btn.active {
+    box-shadow: 0 0 0 3px var(--bg-card), 0 0 0 5px var(--primary);
+    transform: scale(1.1);
+}
+
+.color-btn:not(.active):hover {
+    transform: scale(1.1);
+}
+
+/* Templates Grid */
+.templates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.template-card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-subtle);
+    position: relative;
+    overflow: hidden;
+}
+
+.template-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-soft);
+    border-color: var(--primary);
+}
+
+.template-preview {
+    margin-bottom: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--border-subtle);
+}
+
+.template-thumb {
+    height: 220px;
+    background: white;
+    position: relative;
+    border: 1px solid #eee;
+    overflow: hidden;
+}
+
+/* Template 1: Blue Sidebar (Jamie Smith) */
+.template-1 {
+    display: flex;
+}
+
+.template-1::before {
+    content: '';
+    width: 35%;
+    height: 100%;
+    background: #003366;
+    /* Navy Blue */
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.template-1 .thumb-header {
+    display: none;
+    /* No top header */
+}
+
+.template-1 .thumb-content {
+    margin-left: 40%;
+    padding-top: 20px;
+    width: 55%;
+}
+
+/* Simulate sidebar text */
+.template-1::after {
+    content: '';
+    position: absolute;
+    left: 10%;
+    top: 30px;
+    width: 15%;
+    height: 15px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    /* Profile pic placeholder */
+    box-shadow: 0 30px 0 rgba(255, 255, 255, 0.1),
+        0 40px 0 rgba(255, 255, 255, 0.1),
+        0 80px 0 rgba(255, 255, 255, 0.1),
+        0 90px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Template 2: Orange Header (Morgan Davis) */
+.template-2 .thumb-header {
+    height: 50px;
+    background: #e65100;
+    /* Deep Orange */
+    width: 100%;
+}
+
+.template-2 .thumb-content {
+    padding: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+/* Simulate 2 columns */
+.template-2 .thumb-content::before {
+    content: '';
+    width: 30%;
+    height: 100px;
+    background: #f5f5f5;
+    display: block;
+}
+
+.template-2 .thumb-content::after {
+    content: '';
+    width: 65%;
+    height: 100px;
+    background: #fff;
+    border-top: 2px solid #e65100;
+    display: block;
+}
+
+/* Template 3: Creative (Aleena/Hasanah) */
+.template-3 {
+    background: #fdfbf7;
+    /* Beige/Cream */
+}
+
+.template-3::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 100px;
+    height: 100px;
+    background: #8d6e63;
+    /* Brown */
+    border-radius: 50%;
+    opacity: 0.8;
+}
+
+.template-3 .thumb-header {
+    background: transparent;
+    padding: 20px;
+}
+
+.template-3 .thumb-content {
+    background: #d7ccc8;
+    /* Light brown sidebar */
+    width: 35%;
+    height: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: 0 40px 0 0;
+}
+
+/* Template 5: Brown Abstract (Anna Sophia) */
+.template-5 {
+    background: #fff;
+}
+
+.template-5::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    left: -40px;
+    width: 150px;
+    height: 150px;
+    background: #8d6e63;
+    border-radius: 50%;
+}
+
+.template-5::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    width: 100px;
+    height: 100px;
+    background: #8d6e63;
+    border-radius: 50%;
+}
+
+.template-5 .thumb-header {
+    display: none;
+}
+
+.template-5 .thumb-content {
+    margin-top: 60px;
+    margin-left: 20px;
+}
+
+
+/* Template 6: Green Professional (Saanvi Patel) */
+.template-6 {
+    display: flex;
+}
+
+.template-6::before {
+    content: '';
+    width: 30%;
+    height: 100%;
+    background: #f1f8e9;
+    /* Light green sidebar */
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-right: 4px solid #33691e;
+}
+
+.template-6 .thumb-header {
+    margin-left: 35%;
+    width: 60%;
+    height: 30px;
+    background: #33691e;
+    /* Dark green header */
+    margin-top: 20px;
+}
+
+.template-6 .thumb-content {
+    margin-left: 35%;
+    width: 60%;
+    padding-top: 10px;
+}
+
+/* Template 7: Purple Creative */
+.template-7 .thumb-header {
+    height: 80px;
+    background: #5e35b1;
+    /* Deep Purple */
+    border-radius: 0 0 40px 40px;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.template-7 .thumb-header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 20px;
+    width: 40px;
+    height: 40px;
+    background: #ccc;
+    border: 3px solid #fff;
+    border-radius: 50%;
+}
+
+/* Template 8: Pink Minimal */
+.template-8 {
+    border-left: 15px solid #d81b60;
+    /* Pink sidebar line */
+    padding-left: 10px;
+}
+
+.template-8 .thumb-header {
+    display: none;
+}
+
+.template-8 .thumb-content {
+    padding-top: 20px;
+}
+
+.template-8 .thumb-content::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: #f8bbd0;
+    margin-bottom: 15px;
+}
+
+/* Default generic styles for others */
+.thumb-content {
+    padding: 15px;
+}
+
+.thumb-line {
+    height: 6px;
+    background: var(--border-subtle);
+    border-radius: 3px;
+    margin-bottom: 10px;
+}
+
+.thumb-line.short {
+    width: 60%;
+}
+
+.template-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 10px;
+}
+
+.template-card p {
+    color: var(--text-muted);
+    margin-bottom: 25px;
+    font-size: 0.95rem;
+}
+
+.template-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.template-select-btn {
+    background-color: var(--primary);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-heading);
+}
+
+.template-select-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+.template-preview-btn {
+    background-color: transparent;
+    color: var(--primary);
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    border: 1px solid var(--primary);
+    cursor: pointer;
+    font-family: var(--font-heading);
+}
+
+.template-preview-btn:hover {
+    background-color: var(--primary);
+    color: white;
+}
+
+/* Modal for Preview */
+.template-preview-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.modal-content-template {
+    position: relative;
+    background: var(--bg-card);
+    border-radius: 12px;
+    max-width: 900px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header-template {
+    padding: 20px 30px;
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-card);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.modal-header-template h2 {
+    font-family: var(--font-heading);
+    color: var(--text-main);
+    font-size: 1.5rem;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-modal:hover {
+    color: var(--text-main);
+}
+
+.modal-body-template {
+    padding: 30px;
+    background: var(--bg-body);
+}
+
+.preview-resume {
+    background: white;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    min-height: 800px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    /* A4 paper feel */
+    border: 1px solid var(--border-subtle);
+}
+
+/* Preview Content Styling */
+.preview-header {
+    padding: 30px;
+    color: white;
+    background: var(--primary);
+    /* Fallback */
+}
+
+/* We will set specific header background colors via JS or style injection based on selection */
+
+.preview-name {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.preview-title {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.preview-avatar {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    margin: 0 auto 15px;
+}
+
+.preview-content {
+    padding: 30px;
+    color: #333;
+    /* Always dark text on white paper */
+}
+
+.preview-section {
+    margin-bottom: 25px;
+}
+
+.preview-section h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+.preview-section p {
+    color: #666;
+    line-height: 1.6;
+}
+
+.modal-footer-template {
+    padding: 20px 30px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    background: var(--bg-card);
+    position: sticky;
+    bottom: 0;
+}
+
+.modal-footer-btn {
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.modal-footer-btn.primary {
+    background-color: var(--primary);
+    color: white;
+}
+
+.modal-footer-btn.primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.modal-footer-btn.secondary {
+    background-color: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-subtle);
+}
+
+.modal-footer-btn.secondary:hover {
+    border-color: var(--text-main);
+    color: var(--text-main);
+}
+
+
+/* Download/Preview Section (After Selection) */
+.download-section {
+    padding: 80px 0;
+    background: var(--bg-body);
+    min-height: 80vh;
+}
+
+.resume-preview-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 30px;
+    margin: 30px auto;
+    max-width: 800px;
+    box-shadow: var(--shadow-soft);
+}
+
+.resume-preview-frame {
+    background: white;
+    border: 1px solid #e1e5e9;
+    /* Always light border for frame */
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.download-options {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.download-btn {
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    border: none;
+    text-decoration: none;
+    font-family: var(--font-heading);
+}
+
+.download-btn.primary {
+    background-color: var(--primary);
+    color: white;
+}
+
+.download-btn.primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.download-btn.secondary {
+    background-color: #28a745;
+    color: white;
+}
+
+.download-btn.secondary:hover {
+    background-color: #218838;
+}
+
+.download-btn.outline {
+    background-color: transparent;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+}
+
+.download-btn.outline:hover {
+    background-color: var(--primary);
+    color: white;
+}
+
+/* Notifications */
+.notification {
+    position: fixed;
+    top: 90px;
+    right: 20px;
+    background: var(--primary);
+    color: white;
+    padding: 16px 28px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-soft);
+    z-index: 10001;
+    font-weight: 500;
+    animation: slideInRight 0.4s ease;
+}
+
+.notification.success {
+    background-color: #28a745;
+}
+
+.notification.error {
+    background-color: #dc3545;
+}
+
+.notification.info {
+    background-color: var(--primary);
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .templates-section .section-header h1 {
+        font-size: 2rem;
+    }
+
+    .templates-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .modal-content-template {
+        width: 95%;
+        margin: 10px;
+    }
+}
+
+/* Template 9: Ribbon Style */
+.template-9 {
+    display: flex;
+}
+
+.template-9::before {
+    content: '';
+    width: 35%;
+    height: 100%;
+    background: #d81b60;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.template-9 .thumb-content {
+    margin-left: 35%;
+    width: 65%;
+    padding-top: 20px;
+}
+
+.template-9 .thumb-content::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 8px;
+    background: #f8bbd0;
+    border-left: 5px solid #d81b60;
+    margin-bottom: 10px;
+}
+
+/* Template 10: Block Style */
+.template-10 .thumb-header {
+    height: 40px;
+    background: #d7ccc8;
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.template-10::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 50px;
+    height: 50px;
+    background: #5d4037;
+    border: 3px solid white;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.template-10::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 40px;
+    width: 30%;
+    height: 100%;
+    background: #5d4037;
+}
+
+.template-10 .thumb-content {
+    margin-left: 30%;
+    padding-top: 20px;
+}
+
+/* Template 11: Tab Style */
+.template-11 {
+    display: flex;
+}
+
+.template-11::before {
+    content: '';
+    width: 30%;
+    height: 100%;
+    background: #424242;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.template-11 .thumb-content {
+    margin-left: 30%;
+    width: 70%;
+    padding-top: 20px;
+}
+
+.template-11 .thumb-content::before {
+    content: '';
+    display: block;
+    background: #424242;
+    color: white;
+    width: 60px;
+    height: 10px;
+    margin-left: -10px;
+    margin-bottom: 10px;
+}

@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Resumes - CareerPilot AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .compare-hero {
+            padding: 96px 20px 44px;
+            text-align: center;
+            background: var(--bg-hero);
+        }
+
+        .compare-hero h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 10px;
+
+        }
+
+        .compare-hero p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        .compare-section {
+            max-width: 1100px;
+            margin: 0 auto 50px;
+            padding: 0 20px;
+        }
+
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+
+        @media (max-width: 768px) {
+            .compare-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .compare-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-subtle);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .compare-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+        }
+
+        body.theme-dark .compare-card:hover {
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+        }
+
+        .compare-card .card-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-main);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .compare-card .card-label i {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .compare-card textarea {
+            width: 100%;
+            min-height: 220px;
+            padding: 16px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+            resize: vertical;
+            background: var(--bg-body);
+            color: var(--text-main);
+            font-family: inherit;
+        }
+
+        .compare-card textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-soft);
+        }
+
+        .compare-card textarea::placeholder {
+            color: var(--text-muted);
+            opacity: 0.85;
+        }
+
+        .pdf-upload-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .pdf-upload-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            font-size: 0.95rem;
+            border-radius: 10px;
+            border: 1px solid var(--primary);
+            background: var(--primary-soft);
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .pdf-upload-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .pdf-upload-btn input[type="file"] {
+            display: none;
+        }
+
+        .pdf-upload-status {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .pdf-upload-status.ok {
+            color: #28a745;
+        }
+
+        .pdf-upload-status.err {
+            color: #dc3545;
+        }
+
+        /* Job Description Card */
+        .jd-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 28px;
+        }
+
+        .jd-card .card-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-main);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .jd-card .card-label i {
+            color: var(--accent);
+        }
+
+        .jd-card textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 14px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+            resize: vertical;
+            background: var(--bg-body);
+            color: var(--text-main);
+            font-family: inherit;
+        }
+
+        .jd-card textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-soft);
+        }
+
+        .jd-card .hint {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .compare-actions {
+            text-align: center;
+            margin: 32px 0;
+        }
+
+        .compare-btn {
+            padding: 16px 48px;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 24px rgba(0, 102, 204, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .compare-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0, 102, 204, 0.45);
+        }
+
+        .compare-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Results */
+        .result-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-subtle);
+            margin-top: 24px;
+            display: none;
+            border-left: 4px solid var(--primary);
+        }
+
+        .result-card.visible {
+            display: block;
+        }
+
+        .result-card h3 {
+            color: var(--text-main);
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .result-card h3 i {
+            color: var(--primary);
+        }
+
+        /* Winner Banner */
+        .winner-banner {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-radius: 16px;
+            padding: 24px 30px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .winner-banner .winner-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .winner-banner .winner-reason {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-top: 6px;
+        }
+
+        .winner-banner .scores-badges {
+            display: flex;
+            gap: 16px;
+        }
+
+        .score-badge {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 12px 20px;
+            text-align: center;
+            min-width: 100px;
+        }
+
+        .score-badge .label {
+            font-size: 0.75rem;
+            opacity: 0.85;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .score-badge .value {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-bottom: 24px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 14px 18px;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        .comparison-table th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .comparison-table th:first-child {
+            text-align: left;
+        }
+
+        .comparison-table td:first-child {
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: var(--bg-body);
+        }
+
+        .comparison-table tr:nth-child(odd) {
+            background: var(--bg-card);
+        }
+
+        .comparison-table .score-cell {
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .comparison-table .higher {
+            color: #28a745;
+        }
+
+        .comparison-table .lower {
+            color: #dc3545;
+        }
+
+        .comparison-table .equal {
+            color: var(--text-muted);
+        }
+
+        .comparison-table .total-row td {
+            font-weight: 800;
+            font-size: 1.1rem;
+            border-top: 2px solid var(--primary);
+            background: var(--primary-soft);
+        }
+
+        /* Resume Detail Cards */
+        .resume-details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .resume-details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .resume-detail-card {
+            background: var(--bg-body);
+            border-radius: 14px;
+            padding: 22px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .resume-detail-card h4 {
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .detail-section {
+            margin-bottom: 16px;
+        }
+
+        .detail-section h5 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .detail-section ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .detail-section li {
+            padding: 5px 0;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            line-height: 1.5;
+        }
+
+        .detail-section li .icon-check {
+            color: #28a745;
+        }
+
+        .detail-section li .icon-warn {
+            color: #ffc107;
+        }
+
+        .detail-section li .icon-cross {
+            color: #dc3545;
+        }
+
+        .detail-section li .icon-tip {
+            color: var(--accent);
+        }
+
+        /* ATS Badge */
+        .ats-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .ats-badge.good {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .ats-badge.medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .ats-badge.poor {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* JD Match */
+        .jd-match-section {
+            margin-top: 20px;
+        }
+
+        .jd-match-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .jd-match-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .jd-match-card {
+            background: var(--bg-body);
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .match-percent {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .match-percent.high {
+            color: #28a745;
+        }
+
+        .match-percent.med {
+            color: #ffc107;
+        }
+
+        .match-percent.low {
+            color: #dc3545;
+        }
+
+        .match-label {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .keyword-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .keyword-tag {
+            background: var(--primary-soft);
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 500;
+        }
+
+        .keyword-tag.missing {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .analyzing {
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .error-msg {
+            color: #dc3545;
+        }
+
+        .footer-compare {
+            margin-top: 48px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <a href="/"><i class="fas fa-file-alt"></i> CareerPilot<span>AI</span></a>
+        </div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/templates">Templates</a>
+            <a href="/create">Create Resume</a>
+            <a href="/compare" class="active">Compare Resume</a>
+            <!-- Auth buttons injected by auth.js -->
+        </div>
+    </nav>
+
+    <section class="compare-hero">
+        <h1><i class="fas fa-balance-scale"></i> Professional Resume Comparison</h1>
+        <p>Upload or paste two resumes below. Get a professional HR-level analysis with ATS compatibility check,
+            scoring, and improvement suggestions.</p>
+    </section>
+
+    <section class="compare-section">
+        <div class="compare-grid">
+            <div class="compare-card">
+                <div class="card-label">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Resume 1</span>
+                </div>
+                <div class="pdf-upload-row">
+                    <label class="pdf-upload-btn">
+                        <i class="fas fa-upload"></i> Upload PDF
+                        <input type="file" id="pdf1" accept=".pdf,application/pdf">
+                    </label>
+                    <span class="pdf-upload-status" id="status1"></span>
+                </div>
+                <textarea id="resume1"
+                    placeholder="Paste resume text here, or upload a PDF above... (Experience, Education, Skills, Summary, etc.)"></textarea>
+            </div>
+            <div class="compare-card">
+                <div class="card-label">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Resume 2</span>
+                </div>
+                <div class="pdf-upload-row">
+                    <label class="pdf-upload-btn">
+                        <i class="fas fa-upload"></i> Upload PDF
+                        <input type="file" id="pdf2" accept=".pdf,application/pdf">
+                    </label>
+                    <span class="pdf-upload-status" id="status2"></span>
+                </div>
+                <textarea id="resume2" placeholder="Paste resume text here, or upload a PDF above..."></textarea>
+            </div>
+        </div>
+
+        <!-- Job Description (Optional) -->
+        <div class="jd-card">
+            <div class="card-label">
+                <i class="fas fa-briefcase"></i>
+                <span>Job Description (Optional)</span>
+            </div>
+            <textarea id="jobDescription"
+                placeholder="Paste the job description here to see which resume matches better..."></textarea>
+            <p class="hint">If provided, the analysis will include keyword matching to show which resume aligns better
+                with the job requirements.</p>
+        </div>
+
+        <div class="compare-actions">
+            <button type="button" class="compare-btn" id="compareBtn">
+                <i class="fas fa-balance-scale-right"></i> Compare & Analyze
+            </button>
+        </div>
+
+        <div class="result-card" id="resultCard">
+            <h3><i class="fas fa-chart-line"></i> Analysis Result</h3>
+            <div id="resultContent"></div>
+        </div>
+    </section>
+
+    <footer class="footer footer-compare">
+        <div class="container footer-content">
+            <p>&copy; <span id="year"></span> CareerPilot AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        function handlePdfUpload(inputId, textareaId, statusId) {
+            var input = document.getElementById(inputId);
+            var textarea = document.getElementById(textareaId);
+            var status = document.getElementById(statusId);
+            if (!input || !textarea || !status) return;
+            input.addEventListener('change', async function () {
+                var file = this.files[0];
+                if (!file) return;
+                status.textContent = 'Reading PDF...';
+                status.className = 'pdf-upload-status';
+                var fd = new FormData();
+                fd.append('pdf', file);
+                try {
+                    var res = await fetch('/api/extract-pdf-text', { method: 'POST', body: fd });
+                    var data = await res.json();
+                    if (data.success && data.text) {
+                        textarea.value = data.text;
+                        status.textContent = '✓ PDF loaded successfully.';
+                        status.className = 'pdf-upload-status ok';
+                    } else {
+                        status.textContent = data.error || 'Could not read PDF.';
+                        status.className = 'pdf-upload-status err';
+                    }
+                } catch (err) {
+                    status.textContent = 'Upload failed. Try again.';
+                    status.className = 'pdf-upload-status err';
+                }
+                input.value = '';
+            });
+        }
+        handlePdfUpload('pdf1', 'resume1', 'status1');
+        handlePdfUpload('pdf2', 'resume2', 'status2');
+
+        function scoreClass(s1, s2) {
+            if (s1 > s2) return 'higher';
+            if (s1 < s2) return 'lower';
+            return 'equal';
+        }
+
+        function atsBadge(score) {
+            if (score >= 12) return '<span class="ats-badge good"><i class="fas fa-check-circle"></i> ATS Ready</span>';
+            if (score >= 9) return '<span class="ats-badge medium"><i class="fas fa-exclamation-circle"></i> ATS Moderate</span>';
+            return '<span class="ats-badge poor"><i class="fas fa-times-circle"></i> ATS Needs Work</span>';
+        }
+
+        function listItems(arr, iconClass) {
+            return arr.map(function (item) {
+                return '<li><i class="fas ' + iconClass + '"></i> ' + item + '</li>';
+            }).join('');
+        }
+
+        function jdMatchHTML(match, label) {
+            if (!match) return '';
+            var pClass = match.matchPercent >= 60 ? 'high' : match.matchPercent >= 35 ? 'med' : 'low';
+            var html = '<div class="jd-match-card">';
+            html += '<div class="match-percent ' + pClass + '">' + match.matchPercent + '%</div>';
+            html += '<div class="match-label">' + label + ' — Job Match</div>';
+            if (match.matchedKeywords.length > 0) {
+                html += '<h5 style="font-size:0.8rem; color:var(--text-muted); margin-top:10px;">✓ Matched Keywords</h5>';
+                html += '<div class="keyword-tags">';
+                match.matchedKeywords.forEach(function (k) { html += '<span class="keyword-tag">' + k + '</span>'; });
+                html += '</div>';
+            }
+            if (match.missingKeywords.length > 0) {
+                html += '<h5 style="font-size:0.8rem; color:var(--text-muted); margin-top:10px;">✗ Missing Keywords</h5>';
+                html += '<div class="keyword-tags">';
+                match.missingKeywords.forEach(function (k) { html += '<span class="keyword-tag missing">' + k + '</span>'; });
+                html += '</div>';
+            }
+            html += '</div>';
+            return html;
+        }
+
+        document.getElementById('compareBtn').addEventListener('click', async function () {
+            var resume1 = document.getElementById('resume1').value.trim();
+            var resume2 = document.getElementById('resume2').value.trim();
+            var jobDescription = document.getElementById('jobDescription').value.trim();
+            var resultCard = document.getElementById('resultCard');
+            var resultContent = document.getElementById('resultContent');
+
+            if (!resume1 || !resume2) {
+                resultCard.classList.add('visible');
+                resultContent.innerHTML = '<p class="analyzing"><i class="fas fa-info-circle"></i> Please add text in both <strong>Resume 1</strong> and <strong>Resume 2</strong> to compare.</p>';
+                return;
+            }
+
+            this.disabled = true;
+            resultCard.classList.add('visible');
+            resultContent.innerHTML = '<p class="analyzing"><i class="fas fa-spinner fa-spin"></i> Analyzing resumes like a professional HR recruiter...</p>';
+
+            try {
+                var res = await fetch('/api/compare-resumes', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ resume1: resume1, resume2: resume2, jobDescription: jobDescription })
+                });
+                var data = await res.json();
+
+                if (data.winner && data.resume1 && data.resume2) {
+                    var r1 = data.resume1;
+                    var r2 = data.resume2;
+                    var w = data.winner;
+                    var html = '';
+
+                    // Winner Banner
+                    html += '<div class="winner-banner">';
+                    html += '  <div>';
+                    html += '    <div class="winner-text"><i class="fas fa-trophy"></i> Resume ' + w + ' is the stronger candidate</div>';
+                    html += '    <div class="winner-reason">' + data.reason + '</div>';
+                    html += '  </div>';
+                    html += '  <div class="scores-badges">';
+                    html += '    <div class="score-badge"><div class="label">Resume 1</div><div class="value">' + r1.totalScore + '</div></div>';
+                    html += '    <div class="score-badge"><div class="label">Resume 2</div><div class="value">' + r2.totalScore + '</div></div>';
+                    html += '  </div>';
+                    html += '</div>';
+
+                    // Comparison Table
+                    html += '<table class="comparison-table">';
+                    html += '<tr><th>Category</th><th>Max</th><th>Resume 1</th><th>Resume 2</th></tr>';
+                    var categories = [
+                        { name: '<i class="fas fa-clipboard-list"></i> Content Completeness', max: 25, key: 'content' },
+                        { name: '<i class="fas fa-briefcase"></i> Experience Depth', max: 25, key: 'experience' },
+                        { name: '<i class="fas fa-code"></i> Skills & Keywords', max: 20, key: 'skills' },
+                        { name: '<i class="fas fa-robot"></i> ATS Compatibility', max: 15, key: 'ats' },
+                        { name: '<i class="fas fa-pen-fancy"></i> Writing Quality', max: 15, key: 'writing' }
+                    ];
+                    categories.forEach(function (cat) {
+                        var s1 = r1.scores[cat.key], s2 = r2.scores[cat.key];
+                        html += '<tr>';
+                        html += '<td>' + cat.name + '</td>';
+                        html += '<td>' + cat.max + '</td>';
+                        html += '<td class="score-cell ' + scoreClass(s1, s2) + '">' + s1 + '</td>';
+                        html += '<td class="score-cell ' + scoreClass(s2, s1) + '">' + s2 + '</td>';
+                        html += '</tr>';
+                    });
+                    html += '<tr class="total-row"><td><strong><i class="fas fa-star"></i> Total Score</strong></td><td>100</td>';
+                    html += '<td class="score-cell ' + scoreClass(r1.totalScore, r2.totalScore) + '">' + r1.totalScore + '</td>';
+                    html += '<td class="score-cell ' + scoreClass(r2.totalScore, r1.totalScore) + '">' + r2.totalScore + '</td></tr>';
+                    html += '</table>';
+
+                    // Resume Detail Cards
+                    html += '<div class="resume-details-grid">';
+                    [
+                        { label: 'Resume 1', analysis: r1 },
+                        { label: 'Resume 2', analysis: r2 }
+                    ].forEach(function (item) {
+                        var a = item.analysis;
+                        html += '<div class="resume-detail-card">';
+                        html += '<h4><i class="fas fa-file-alt"></i> ' + item.label + ' — Detailed Analysis</h4>';
+
+                        // ATS Badge
+                        html += atsBadge(a.scores.ats);
+                        html += ' <span style="font-size:0.85rem; color:var(--text-muted);">Score: ' + a.totalScore + '/100 | ' + a.wordCount + ' words</span>';
+
+                        // Strengths
+                        html += '<div class="detail-section"><h5><i class="fas fa-check-circle" style="color:#28a745;"></i> Strengths</h5>';
+                        html += '<ul>' + listItems(a.strengths, 'fa-check icon-check') + '</ul></div>';
+
+                        // Weaknesses
+                        html += '<div class="detail-section"><h5><i class="fas fa-exclamation-triangle" style="color:#ffc107;"></i> Weaknesses</h5>';
+                        html += '<ul>' + listItems(a.weaknesses, 'fa-exclamation-circle icon-warn') + '</ul></div>';
+
+                        // ATS Details
+                        html += '<div class="detail-section"><h5><i class="fas fa-robot" style="color:var(--primary);"></i> ATS Check</h5>';
+                        html += '<ul>';
+                        a.atsChecks.forEach(function (c) { html += '<li><i class="fas fa-check icon-check"></i> ' + c + '</li>'; });
+                        a.atsIssues.forEach(function (c) { html += '<li><i class="fas fa-times icon-cross"></i> ' + c + '</li>'; });
+                        html += '</ul></div>';
+
+                        // Improvements
+                        html += '<div class="detail-section"><h5><i class="fas fa-lightbulb" style="color:var(--accent);"></i> Suggestions to Improve</h5>';
+                        html += '<ul>' + listItems(a.improvements, 'fa-arrow-right icon-tip') + '</ul></div>';
+
+                        html += '</div>';
+                    });
+                    html += '</div>';
+
+                    // Job Description Match
+                    if (data.jdMatch1 && data.jdMatch2) {
+                        html += '<div class="jd-match-section">';
+                        html += '<h3><i class="fas fa-bullseye" style="color:var(--primary);"></i> Job Description Match</h3>';
+                        var jdWinner = data.jdMatch1.matchPercent >= data.jdMatch2.matchPercent ? 'Resume 1' : 'Resume 2';
+                        html += '<p style="color:var(--text-muted); margin-bottom:16px;"><strong>' + jdWinner + '</strong> is a better match for this job description.</p>';
+                        html += '<div class="jd-match-grid">';
+                        html += jdMatchHTML(data.jdMatch1, 'Resume 1');
+                        html += jdMatchHTML(data.jdMatch2, 'Resume 2');
+                        html += '</div>';
+                        html += '</div>';
+                    }
+
+                    // Final Recommendation
+                    html += '<div style="margin-top:24px; padding:20px; background:var(--primary-soft); border-radius:14px; border-left:4px solid var(--primary);">';
+                    html += '<h4 style="color:var(--primary); margin-bottom:8px;"><i class="fas fa-award"></i> Final Recommendation</h4>';
+                    html += '<p style="color:var(--text-main); line-height:1.7;">Based on comprehensive analysis across content completeness, experience depth, skills & keywords, ATS compatibility, and writing quality — <strong>Resume ' + w + '</strong> is the recommended choice for companies. ';
+                    html += data.reason + '</p>';
+                    html += '</div>';
+
+                    resultContent.innerHTML = html;
+                } else {
+                    resultContent.innerHTML = '<p class="analyzing error-msg"><i class="fas fa-exclamation-circle"></i> ' + (data.message || 'Could not compare. Please try again.') + '</p>';
+                }
+            } catch (err) {
+                resultContent.innerHTML = '<p class="analyzing error-msg"><i class="fas fa-exclamation-circle"></i> Network error. Make sure the server is running and try again.</p>';
+            }
+            this.disabled = false;
+        });
+    </script>
+</body>
+
+</html>

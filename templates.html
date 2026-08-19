@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Templates - CareerPilot AI</title>
+    <meta name="description"
+        content="Browse 11+ professionally designed resume and portfolio templates. Choose your style and start building.">
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="/"><i class="fas fa-file-alt"></i> CareerPilot<span>AI</span></a>
+        </div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/templates">Templates</a>
+            <a href="/create">Create Resume</a>
+            <a href="/compare">Compare Resume</a>
+            <a href="/signin" class="btn-outline">Sign In</a>
+            <a href="/signup" class="btn-primary">Sign Up</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="templates-hero">
+        <h1>Choose Your Template</h1>
+        <p>Select from our professionally designed templates to create your perfect resume or portfolio</p>
+    </section>
+
+    <!-- Filter -->
+    <div class="templates-filter">
+        <button class="filter-btn active" data-filter="all">All Templates</button>
+        <button class="filter-btn" data-filter="resume">Resume</button>
+        <button class="filter-btn" data-filter="portfolio">Portfolio</button>
+    </div>
+
+    <!-- Templates Grid -->
+    <div class="templates-grid" id="templatesGrid">
+        <!-- Template 1 -->
+        <div class="template-card" data-template="1" data-type="resume">
+            <div class="template-preview" style="background: linear-gradient(135deg, #003366, #005599);">
+                <span>Classic Sidebar</span>
+                <i class="fas fa-file-alt template-icon"></i>
+            </div>
+            <div class="template-info">
+                <h3>Classic Professional</h3>
+                <p>Blue sidebar with clean layout — perfect for corporate roles</p>
+                <div class="template-actions">
+                    <button class="btn-use" onclick="selectTemplate(1)"><i class="fas fa-check"></i> Use
+                        Template</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Template 2 -->
+        <div class="template-card" data-template="2" data-type="resume">
+            <div class="template-preview" style="background: linear-gradient(135deg, #e65100, #ff8a00);">
+                <span>Bold Header</span>
+                <i class="fas fa-fire template-icon"></i>
+            </div>
+            <div class="template-info">
+                <h3>Orange Impact</h3>
+                <p>Bold header design for high-energy industries</p>
+                <div class="template-actions">
+                    <button class="btn-use" onclick="selectTemplate(2)"><i class="fas fa-check"></i> Use
+                        Template</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Template 3 -->
+        <div class="template-card" data-template="3" data-type="resume">
+            <div class="template-preview" style="background: linear-gradient(135deg, #5d4037, #8d6e63);">
+                <span>Creative Minimal</span>
+                <i class="fas fa-palette template-icon"></i>
+            </div>
+            <div class="template-info">
+                <h3>Creative Minimal</h3>
+                <p>Elegant centered design for creative professionals</p>
+                <div class="template-actions">
+                    <button class="btn-use" onclick="selectTemplate(3)"><i class="fas fa-check"></i> Use
+                        Template</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Template 4 -->
+        <div class="template-card" data-template="4" data-type="resume">
+            <div class="template-preview" style="background: linear-gradient(135deg, #2e7d32, #43a047);">
+                <span>Executive Style</span>
+                <i class="fas fa-user-tie template-icon"></i>
+            </div>
+            <div class="template-info">
+                <h3>Executive Green</h3>
+                <p>Professional executive layout with green sidebar</p>
+                <div class="template-actions">
+                    <button class="btn-use" onclick="selectTemplate(4)"><i class="fas fa-check"></i> Use
+                        Template</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Template 5 -->
+        <div class="template-card" data-template="5" data-type="resume">
+            <div class="template-preview" style="background: linear-gradient(135deg, #8d6e63, #a1887f);">
+                <span>Abstract Circles</span>
+                <i class="fas fa-circle-notch template-icon"></i>
+            </div>
+            <div class="template-info">
+                <h3>Brown Abstract</h3>
+                <p>Unique design with abstract circular elements</p>
+                <div class="template-actions">
+                    <button class="btn-use" onclick="selectTemplate(5)"><i class="fas fa-check"></i> Use
+                        Template</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Template 6 -->
+        <div class="template-card" data-template="6" data-type="resume">
+            <div class="template-preview" style="background: linear-gradient(135deg, #33691e, #558b2f);">
+                <span>Green Pro</span>
+                <i class="fas fa-leaf template-icon"></i>
+            </div>
+            <div class="template-info">
+                <h3>Green Professional</h3>
+                <p>Nature-inspired professional resume template</p>
+                <div class="template-actions">
+                    <button class="btn-use" onclick="selectTemplate(6)"><i class="fas fa-check"></i> Use
+                        Template</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Template 7 -->
+        <div class="template-card" data-template="7" data-type="resume">
+            <div class="template-preview" style="background: linear-gradient(135deg, #5e35b1, #7c4dff);">
+                <span>Purple Creative</span>
+                <i class="fas fa-star template-icon"></i>
+            </div>
+            <div class="template-info">
+                <h3>Purple Creative</h3>
+                <p>Vibrant creative layout with rounded header</p>
+                <div class="template-actions">
+                    <button class="btn-use" onclick="selectTemplate(7)"><i class="fas fa-check"></i> Use
+                        Template</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Template 8 -->
+        <div class="template-card" data-template="8" data-type="resume">
+            <div class="template-preview" style="background: linear-gradient(135deg, #d81b60, #f06292);">
+                <span>Pink Minimal</span>
+                <i class="fas fa-heart template-icon"></i>
+            </div>
+            <div class="template-info">
+                <h3>Pink Minimal</h3>
+                <p>Elegant minimal design with pink accents</p>
+                <div class="template-actions">
+                    <button class="btn-use" onclick="selectTemplate(8)"><i class="fas fa-check"></i> Use
+                        Template</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Template 9 -->
+        <div class="template-card" data-template="9" data-type="resume">
+            <div class="template-preview" style="background: linear-gradient(135deg, #d81b60, #880e4f);">
+                <span>Ribbon Style</span>
+                <i class="fas fa-ribbon template-icon"></i>
+            </div>
+            <div class="template-info">
+                <h3>Ribbon Resume</h3>
+                <p>Sidebar resume with ribbon-styled section headers</p>
+                <div class="template-actions">
+                    <button class="btn-use" onclick="selectTemplate(9)"><i class="fas fa-check"></i> Use
+                        Template</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Template 10 -->
+        <div class="template-card" data-template="10" data-type="resume">
+            <div class="template-preview" style="background: linear-gradient(135deg, #5d4037, #3e2723);">
+                <span>Block Layout</span>
+                <i class="fas fa-th-large template-icon"></i>
+            </div>
+            <div class="template-info">
+                <h3>Block Modern</h3>
+                <p>Modern block layout with overlapping photo design</p>
+                <div class="template-actions">
+                    <button class="btn-use" onclick="selectTemplate(10)"><i class="fas fa-check"></i> Use
+                        Template</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Template 11 -->
+        <div class="template-card" data-template="11" data-type="resume">
+            <div class="template-preview" style="background: linear-gradient(135deg, #424242, #616161);">
+                <span>Tab Style</span>
+                <i class="fas fa-columns template-icon"></i>
+            </div>
+            <div class="template-info">
+                <h3>Dark Tab</h3>
+                <p>Dark sidebar with tab navigation style design</p>
+                <div class="template-actions">
+                    <button class="btn-use" onclick="selectTemplate(11)"><i class="fas fa-check"></i> Use
+                        Template</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Template 12 -->
+        <div class="template-card" data-template="12" data-type="resume">
+            <div class="template-preview" style="background: #ffffff; border: 1.5px solid #cccccc;">
+                <span style="color: #111111;">Clean Minimal</span>
+                <i class="fas fa-file-alt template-icon" style="color: #555555;"></i>
+            </div>
+            <div class="template-info">
+                <h3>Clean Minimal</h3>
+                <p>Single-column, ATS-friendly black &amp; white resume — PDF &amp; printer perfect</p>
+                <div class="template-actions">
+                    <button class="btn-use" onclick="selectTemplate(12)"><i class="fas fa-check"></i> Use
+                        Template</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Portfolio Templates -->
+        <div class="template-card" data-template="1" data-type="portfolio">
+            <div class="template-preview" style="background: linear-gradient(135deg, #0a2540, #1a3a5c);">
+                <span>Portfolio Classic</span>
+                <i class="fas fa-globe template-icon"></i>
+            </div>
+            <div class="template-info">
+                <h3>Classic Portfolio</h3>
+                <p>Clean portfolio website with project showcase</p>
+                <div class="template-actions">
+                    <button class="btn-use" onclick="selectTemplate(1, 'portfolio')"><i class="fas fa-check"></i> Use
+                        Template</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="template-card" data-template="2" data-type="portfolio">
+            <div class="template-preview" style="background: linear-gradient(135deg, #d4af37, #c9a227);">
+                <span>Portfolio Modern</span>
+                <i class="fas fa-laptop-code template-icon"></i>
+            </div>
+            <div class="template-info">
+                <h3>Modern Portfolio</h3>
+                <p>Sleek modern portfolio with animations</p>
+                <div class="template-actions">
+                    <button class="btn-use" onclick="selectTemplate(2, 'portfolio')"><i class="fas fa-check"></i> Use
+                        Template</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="template-card" data-template="3" data-type="portfolio">
+            <div class="template-preview" style="background: linear-gradient(135deg, #5e35b1, #7c4dff);">
+                <span>Portfolio Creative</span>
+                <i class="fas fa-paint-brush template-icon"></i>
+            </div>
+            <div class="template-info">
+                <h3>Creative Portfolio</h3>
+                <p>Bold creative portfolio for designers & artists</p>
+                <div class="template-actions">
+                    <button class="btn-use" onclick="selectTemplate(3, 'portfolio')"><i class="fas fa-check"></i> Use
+                        Template</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">CareerPilot<span>AI</span></div>
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <a href="/templates">Templates</a>
+                <a href="/create">Create</a>
+                <a href="/signin">Sign In</a>
+            </div>
+            <div class="footer-copy">&copy; 2026 CareerPilot AI. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        // Filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const filter = this.dataset.filter;
+                document.querySelectorAll('.template-card').forEach(card => {
+                    if (filter === 'all' || card.dataset.type === filter) {
+                        card.style.display = '';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Select template and navigate
+        function selectTemplate(id, type) {
+            type = type || 'resume';
+            localStorage.setItem('selectedTemplate', JSON.stringify({ template: id, color: 'default', type: type }));
+
+            // Visual feedback
+            document.querySelectorAll('.template-card').forEach(c => c.classList.remove('selected'));
+            event.target.closest('.template-card').classList.add('selected');
+
+            // Redirect to create page
+            setTimeout(() => {
+                window.location.href = '/create';
+            }, 400);
+        }
+
+        // Highlight previously selected
+        const saved = JSON.parse(localStorage.getItem('selectedTemplate') || '{}');
+        if (saved.template) {
+            const type = saved.type || 'resume';
+            const card = document.querySelector(`.template-card[data-template="${saved.template}"][data-type="${type}"]`);
+            if (card) card.classList.add('selected');
+        }
+    </script>
+</body>
+
+</html>
